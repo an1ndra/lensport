@@ -10,14 +10,11 @@ Lensport streams your phone camera to a desktop viewer and can expose it as a re
 
 ## Screenshots
 
-| Android app | Live stream on Linux |
+| Android app | Android live stream |
 |---|---|
-| ![Android idle](docs/android-idle.png) | ![Lensport Linux client](docs/linux-app.png) |
-| ![Android streaming](docs/android-active.png) | ![Virtual camera / UI concept](design/pocketcam-ui-concept.png) |
+| ![Lensport Android idle](docs/android-idle.png) | ![Lensport Android streaming](docs/android-active.png) |
 
-| Phone snapshot | Linux viewer snapshot |
-|---|---|
-| ![Phone snapshot](docs/snapshot-phone.jpg) | ![Linux CLI snapshot](docs/snapshot-linux-cli.jpg) |
+![Lensport Linux desktop viewer](docs/linux-app.png)
 
 ## Features
 
