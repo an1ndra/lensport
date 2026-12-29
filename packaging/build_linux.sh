@@ -37,8 +37,12 @@ done
 
 echo "==> Building .deb and .rpm with fpm"
 if ! command -v fpm >/dev/null 2>&1; then
-    gem install --user-install --no-document fpm
-    export PATH="$(ruby -e 'puts Gem.user_dir')/bin:$PATH"
+    if sudo -n true 2>/dev/null; then
+        sudo gem install --no-document fpm
+    else
+        gem install --user-install --no-document fpm
+        export PATH="$(ruby -e 'puts Gem.user_dir')/bin:$PATH"
+    fi
 fi
 
 COMMON_ARGS=(

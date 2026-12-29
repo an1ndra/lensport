@@ -38,31 +38,46 @@ jobs:
     env:
       LENSPORT_VERSION: ${{ needs.prepare.outputs.version }}
       LENSPORT_VERSION_CODE: ${{ github.run_number }}
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
       ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       LENSPORT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       LENSPORT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       LENSPORT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
           cache: gradle
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android platform and build tools
         shell: bash
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platform-tools" "build-tools;37.0.0" >/dev/null || true
-          sdkmanager "platforms;android-37.0" >/dev/null 2>&1 \
-            || sdkmanager "platforms;android-37" >/dev/null 2>&1 \
-            || sdkmanager "platforms;android-37.2" >/dev/null
+          SDKM="/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKM" ]; then
+            SDKM=$(command -v sdkmanager || true)
+          fi
+          if [ -z "$SDKM" ] || [ ! -x "$SDKM" ]; then
+            echo "sdkmanager missing; downloading Android command-line tools"
+            mkdir -p "$RUNNER_TEMP/android-cmdline"
+            curl -fsSL -o "$RUNNER_TEMP/cmdline-tools.zip" \
+              "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip"
+            unzip -q "$RUNNER_TEMP/cmdline-tools.zip" -d "$RUNNER_TEMP/android-cmdline"
+            mkdir -p "$ANDROID_HOME/cmdline-tools"
+            mv "$RUNNER_TEMP/android-cmdline/cmdline-tools" "$ANDROID_HOME/cmdline-tools/latest"
+            SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+          "$SDKM" "platform-tools" >/dev/null || true
+          "$SDKM" "build-tools;37.0.0" >/dev/null || true
+          "$SDKM" "platforms;android-37.0" >/dev/null 2>&1 \
+            || "$SDKM" "platforms;android-37" >/dev/null 2>&1 \
+            || "$SDKM" "platforms;android-37.2" >/dev/null || true
+          ls "$ANDROID_HOME/platforms" || true
 
       - name: Decode optional release keystore
         if: env.ANDROID_KEYSTORE_BASE64 != ''
@@ -104,7 +119,7 @@ jobs:
     needs: prepare
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Install build dependencies
         run: |
@@ -130,17 +145,18 @@ jobs:
     needs: prepare
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - name: Install MinGW-w64
+      - name: Install Zig (Windows cross-compiler)
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends g++-mingw-w64-x86-64
+          curl -fsSL -o /tmp/zig.tar.xz "https://ziglang.org/download/0.13.0/zig-linux-x86_64-0.13.0.tar.xz"
+          sudo tar -C /usr/local -xf /tmp/zig.tar.xz
+          echo "/usr/local/zig-linux-x86_64-0.13.0" >> "$GITHUB_PATH"
 
       - name: Build Windows executable
         run: |
           mkdir -p dist
-          x86_64-w64-mingw32-g++ -O2 -std=c++17 windows/pocketcam_windows.cpp \
+          zig c++ -target x86_64-windows-gnu -O2 -std=c++17 windows/pocketcam_windows.cpp \
             -o "dist/Lensport-${{ needs.prepare.outputs.version }}-windows-x64.exe" \
             -mwindows -static -lws2_32 -lgdiplus -lole32 -luuid -lshlwapi -lcomctl32 -luxtheme -ldwmapi
           cp windows/pocketcam.ico dist/pocketcam.ico
