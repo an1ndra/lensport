@@ -38,6 +38,11 @@ jobs:
     env:
       LENSPORT_VERSION: ${{ needs.prepare.outputs.version }}
       LENSPORT_VERSION_CODE: ${{ github.run_number }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      LENSPORT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      LENSPORT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      LENSPORT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
     steps:
       - uses: actions/checkout@v4
 
@@ -60,17 +65,12 @@ jobs:
             || sdkmanager "platforms;android-37.2" >/dev/null
 
       - name: Decode optional release keystore
-        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
-        env:
-          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-        run: echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/lensport-release.jks"
+        if: env.ANDROID_KEYSTORE_BASE64 != ''
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/lensport-release.jks"
+          echo "LENSPORT_KEYSTORE=$RUNNER_TEMP/lensport-release.jks" >> "$GITHUB_ENV"
 
       - name: Build release APK
-        env:
-          LENSPORT_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && format('{0}/lensport-release.jks', runner.temp) || '' }}
-          LENSPORT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          LENSPORT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          LENSPORT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: ./gradlew :app:assembleRelease --no-daemon
 
       - name: Collect APK
@@ -81,16 +81,14 @@ jobs:
           ls -lh dist
 
       - name: VirusTotal scan
-        if: ${{ secrets.VIRUSTOTAL_API_KEY != '' }}
-        env:
-          VIRUSTOTAL_API_KEY: ${{ secrets.VIRUSTOTAL_API_KEY }}
+        if: env.VIRUSTOTAL_API_KEY != ''
         run: |
           python3 tools/virustotal_scan.py \
             "dist/Lensport-${LENSPORT_VERSION}-android.apk" \
             "dist/virustotal-apk.txt"
 
       - name: Note skipped VirusTotal scan
-        if: ${{ secrets.VIRUSTOTAL_API_KEY == '' }}
+        if: env.VIRUSTOTAL_API_KEY == ''
         run: |
           echo "VirusTotal scan skipped: add repository secret VIRUSTOTAL_API_KEY to enable it." \
             | tee dist/virustotal-apk.txt

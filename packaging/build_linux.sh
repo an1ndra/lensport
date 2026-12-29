@@ -37,7 +37,8 @@ done
 
 echo "==> Building .deb and .rpm with fpm"
 if ! command -v fpm >/dev/null 2>&1; then
-    gem install --no-document fpm
+    gem install --user-install --no-document fpm
+    export PATH="$(ruby -e 'puts Gem.user_dir')/bin:$PATH"
 fi
 
 COMMON_ARGS=(
@@ -74,7 +75,7 @@ if [ ! -x "$APPIMAGETOOL" ]; then
     curl -fsSL -o "$WORK/appimagetool.AppImage" \
       "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
     chmod +x "$WORK/appimagetool.AppImage"
-    "$WORK/appimagetool.AppImage" --appimage-extract >/dev/null
+    (cd "$WORK" && ./appimagetool.AppImage --appimage-extract >/dev/null)
     mv "$WORK/squashfs-root/AppRun" "$APPIMAGETOOL"
     chmod +x "$APPIMAGETOOL"
 fi
