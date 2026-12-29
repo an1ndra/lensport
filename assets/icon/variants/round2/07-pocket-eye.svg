@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <clipPath id="tile"><rect x="40" y="40" width="944" height="944" rx="218"/></clipPath>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF4E2"/><stop offset="1" stop-color="#EBDCC2"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#paper)"/>
+    <path d="M244 306 Q244 278 278 278 H746 Q780 278 780 312 V603 Q780 754 512 810 Q244 754 244 603 Z" fill="#EF553F"/>
+    <path d="M244 375 Q512 450 780 375 V418 Q512 492 244 418 Z" fill="#29202B"/>
+    <path d="M330 555 Q512 365 694 555 Q512 745 330 555 Z" fill="#F5EBD8"/>
+    <path d="M390 555 Q512 435 634 555 Q512 675 390 555 Z" fill="#29202B"/>
+    <path d="M512 478 L580 555 L512 632 L444 555 Z" fill="#F5C65B"/>
+    <circle cx="512" cy="555" r="22" fill="#29202B"/>
+    <circle cx="480" cy="520" r="12" fill="#FFFFFF"/>
+    <rect x="692" y="230" width="40" height="40" rx="10" fill="#EF553F"/>
+    <rect x="752" y="194" width="28" height="28" rx="8" fill="#F5C65B"/>
+    <rect x="806" y="230" width="20" height="20" rx="6" fill="#29202B"/>
+  </g>
+</svg>

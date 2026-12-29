@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="68%"><stop offset="0%" stop-color="#22262e"/><stop offset="55%" stop-color="#14161a"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient>
+    <radialGradient id="ambientGlow" cx="50%" cy="48%" r="42%"><stop offset="0%" stop-color="#3584e4" stop-opacity="0.28"/><stop offset="60%" stop-color="#5fd4c4" stop-opacity="0.06"/><stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#31363f"/><stop offset="48%" stop-color="#232323"/><stop offset="100%" stop-color="#141619"/></linearGradient>
+    <linearGradient id="edgeGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#60697a" stop-opacity="0.9"/><stop offset="50%" stop-color="#383e48" stop-opacity="0.4"/><stop offset="100%" stop-color="#1b1e24" stop-opacity="0.9"/></linearGradient>
+    <linearGradient id="ringBlue" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#68b0ff"/><stop offset="45%" stop-color="#3584e4"/><stop offset="100%" stop-color="#1a5fb4"/></linearGradient>
+    <radialGradient id="lensGlass" cx="38%" cy="34%" r="65%"><stop offset="0%" stop-color="#1e3a5f"/><stop offset="42%" stop-color="#0f1722"/><stop offset="82%" stop-color="#070a0f"/><stop offset="100%" stop-color="#040507"/></radialGradient>
+    <radialGradient id="tealCore" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#8ef0e3"/><stop offset="55%" stop-color="#5fd4c4"/><stop offset="100%" stop-color="#258f82"/></radialGradient>
+    <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#3584e4"/><stop offset="50%" stop-color="#5fd4c4"/><stop offset="100%" stop-color="#3584e4"/></linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bgGrad)"/>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#ambientGlow)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M 412 246 A 144 144 0 0 1 612 246" stroke="url(#arcGrad)" stroke-width="26" opacity="0.95"/>
+    <path d="M 358 196 A 218 218 0 0 1 666 196" stroke="#3584e4" stroke-width="20" opacity="0.5"/>
+  </g>
+  <rect x="292" y="294" width="440" height="538" rx="88" fill="url(#bodyGrad)"/>
+  <rect x="292" y="294" width="440" height="538" rx="88" fill="none" stroke="url(#edgeGrad)" stroke-width="8"/>
+  <rect x="322" y="324" width="380" height="478" rx="64" fill="#17191d" opacity="0.92"/>
+  <rect x="442" y="756" width="140" height="14" rx="7" fill="#3a404c" opacity="0.8"/>
+  <circle cx="634" cy="392" r="24" fill="#5fd4c4"/>
+  <circle cx="634" cy="392" r="24" fill="none" stroke="#8ef0e3" stroke-width="4" opacity="0.6"/>
+  <g transform="translate(512, 548)">
+    <circle r="158" fill="#101216" stroke="#2c313b" stroke-width="6"/>
+    <circle r="136" fill="none" stroke="url(#ringBlue)" stroke-width="28"/>
+    <circle r="118" fill="url(#lensGlass)"/>
+    <circle r="78" fill="none" stroke="#2a4e73" stroke-width="6" opacity="0.7"/>
+    <circle r="46" fill="url(#tealCore)"/>
+    <circle r="22" fill="#071217"/>
+    <path d="M -52 -52 A 74 74 0 0 1 28 -68" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" opacity="0.22"/>
+    <circle cx="-30" cy="-32" r="14" fill="#ffffff" opacity="0.85"/>
+    <circle cx="24" cy="28" r="8" fill="#5fd4c4" opacity="0.7"/>
+  </g>
+</svg>

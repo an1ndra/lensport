@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0D1B2A"/><stop offset="100%" stop-color="#1B2838"/></linearGradient>
+    <linearGradient id="circuitGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#C7F464"/><stop offset="100%" stop-color="#C7F464" stop-opacity="0.6"/></linearGradient>
+    <radialGradient id="lensGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#C7F464" stop-opacity="0.6"/><stop offset="100%" stop-color="#C7F464" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bgGrad2)"/>
+  <rect x="200" y="360" width="140" height="304" rx="24" fill="#E0FBFC"/>
+  <circle cx="270" cy="440" r="60" fill="url(#lensGlow)"/>
+  <circle cx="270" cy="440" r="32" fill="#0D1B2A"/>
+  <circle cx="270" cy="440" r="18" fill="#C7F464"/>
+  <path d="M 340 512 L 480 512 L 520 472 L 640 472" fill="none" stroke="url(#circuitGrad)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="640" cy="472" r="16" fill="#C7F464"/>
+  <rect x="640" y="360" width="260" height="304" rx="20" fill="#E0FBFC"/>
+  <rect x="660" y="380" width="220" height="264" rx="12" fill="#0D1B2A"/>
+  <line x1="660" y1="480" x2="880" y2="480" stroke="#3D5A80" stroke-width="2" opacity="0.3"/>
+  <line x1="660" y1="544" x2="880" y2="544" stroke="#3D5A80" stroke-width="2" opacity="0.3"/>
+</svg>

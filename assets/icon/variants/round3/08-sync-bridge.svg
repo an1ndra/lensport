@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgT2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3B1D8F"/><stop offset="100%" stop-color="#5E2FD6"/></linearGradient>
+    <clipPath id="tileT2"><rect x="64" y="64" width="896" height="896" rx="212"/></clipPath>
+  </defs>
+  <g clip-path="url(#tileT2)">
+    <rect width="1024" height="1024" fill="url(#bgT2)"/>
+    <rect x="412" y="212" width="440" height="316" rx="44" fill="#FFFFFF"/>
+    <rect x="450" y="250" width="364" height="240" rx="22" fill="#1A1038"/>
+    <rect x="572" y="528" width="120" height="58" fill="#FFFFFF"/>
+    <rect x="516" y="576" width="232" height="34" rx="17" fill="#FFFFFF"/>
+    <circle cx="632" cy="370" r="64" fill="#FFE135"/>
+    <circle cx="632" cy="370" r="28" fill="#1A1038"/>
+    <line x1="358" y1="628" x2="516" y2="470" stroke="#FFE135" stroke-width="48" stroke-linecap="round"/>
+    <polyline points="444,462 526,460 524,542" fill="none" stroke="#FFE135" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="172" y="424" width="240" height="408" rx="52" fill="#FFFFFF" stroke="#3B1D8F" stroke-width="20"/>
+    <circle cx="292" cy="574" r="76" fill="#1A1038"/>
+    <circle cx="292" cy="574" r="34" fill="#FFE135"/>
+    <circle cx="292" cy="744" r="20" fill="#1A1038" opacity="0.3"/>
+  </g>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="8"/>
+</svg>

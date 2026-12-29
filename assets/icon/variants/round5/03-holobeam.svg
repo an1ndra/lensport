@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="h1tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1026"/><stop offset="1" stop-color="#050816"/></linearGradient>
+    <radialGradient id="h1glow" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#6C4DFF" stop-opacity="0.35"/><stop offset="1" stop-color="#050816" stop-opacity="0"/></radialGradient>
+    <linearGradient id="h1phone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2240"/><stop offset="1" stop-color="#0A0F22"/></linearGradient>
+    <linearGradient id="h1beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF5E7A" stop-opacity="0.90"/><stop offset="0.5" stop-color="#FF8A5B" stop-opacity="0.75"/><stop offset="1" stop-color="#6C4DFF" stop-opacity="0.55"/></linearGradient>
+    <linearGradient id="h1screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2240"/><stop offset="1" stop-color="#070B1A"/></linearGradient>
+    <linearGradient id="h1feed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="0.55" stop-color="#FF5E7A"/><stop offset="1" stop-color="#6C4DFF"/></linearGradient>
+    <radialGradient id="h1lens" cx="0.4" cy="0.4" r="0.7"><stop offset="0" stop-color="#FFD0A8"/><stop offset="0.5" stop-color="#FF5E7A"/><stop offset="1" stop-color="#B02A5A"/></radialGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#h1tile)"/>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#h1glow)"/>
+  <rect x="40" y="40" width="944" height="944" rx="208" fill="none" stroke="#F4F7FF" stroke-opacity="0.10" stroke-width="16"/>
+  <polygon points="355,415 355,485 560,585 560,315" fill="url(#h1beam)"/>
+  <rect x="210" y="300" width="190" height="440" rx="52" fill="url(#h1phone)" stroke="#6C4DFF" stroke-width="10"/>
+  <circle cx="305" cy="450" r="58" fill="url(#h1lens)"/>
+  <circle cx="305" cy="450" r="28" fill="#0B1026"/>
+  <circle cx="305" cy="450" r="12" fill="#F4F7FF"/>
+  <circle cx="288" cy="433" r="8" fill="#F4F7FF" opacity="0.8"/>
+  <rect x="560" y="290" width="290" height="350" rx="44" fill="url(#h1screen)" stroke="#F4F7FF" stroke-opacity="0.55" stroke-width="8"/>
+  <rect x="585" y="315" width="240" height="240" rx="20" fill="url(#h1feed)"/>
+  <circle cx="795" cy="585" r="12" fill="#C6FF4A"/>
+  <rect x="650" y="645" width="160" height="22" rx="11" fill="#1A2240"/>
+  <rect x="715" y="630" width="30" height="20" fill="#1A2240"/>
+  <circle cx="470" cy="500" r="14" fill="#C6FF4A"/>
+  <circle cx="470" cy="500" r="28" fill="none" stroke="#C6FF4A" stroke-opacity="0.4" stroke-width="8"/>
+</svg>

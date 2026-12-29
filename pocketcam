@@ -1,0 +1,95 @@
+#!/bin/sh
+# Lensport launcher: shared core + selectable frontend.
+#   lensport --ui=gtk   GNOME / GTK 4 + Libadwaita
+#   lensport --ui=qt    KDE Plasma / Qt 6 + Breeze
+#   lensport --ui=x11   Low-RAM legacy X11/Xft client
+# Without --ui the preference saved in ~/.config/pocketcam/core.ini is used (default: gtk).
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+# Development layout: <repo>/native/*. Installed layout: /usr/bin/lensport -> /usr/lib/lensport/*.
+if [ -x "$HERE/native/pocketcam-gtk" ]; then
+    LIBDIR="$HERE/native"
+elif [ -x "$HERE/../lib/lensport/pocketcam-gtk" ]; then
+    LIBDIR=$(CDPATH= cd -- "$HERE/../lib/lensport" && pwd)
+else
+    LIBDIR="$HERE/native"
+fi
+
+UI=""
+NEWARGS=""
+for arg in "$@"; do
+    case "$arg" in
+        --ui=gtk|--ui=GTK) UI="gtk" ;;
+        --ui=qt|--ui=QT|--ui=kde|--ui=KDE) UI="qt" ;;
+        --ui=x11|--ui=X11|--ui=legacy|--ui=lowram|--ui=low-ram) UI="x11" ;;
+        --ui=*) echo "lensport: unknown UI '$arg' (use --ui=gtk, --ui=qt or --ui=x11)" >&2; exit 2 ;;
+        *) NEWARGS="$NEWARGS
+$arg" ;;
+    esac
+done
+# rebuild positional args preserving spaces safely
+set --
+OLDIFS=$IFS
+IFS='
+'
+for arg in $NEWARGS; do
+    [ -n "$arg" ] && set -- "$@" "$arg"
+done
+IFS=$OLDIFS
+
+# Headless CLI modes stay on the C++ backend binary.
+case " $* " in
+  *" --discover "*|*" --status "*|*" --snapshot "*|*" --control "*|*" --virtual-camera "*)
+    if [ -x "$LIBDIR/pocketcam-native" ]; then
+      exec "$LIBDIR/pocketcam-native" "$@"
+    fi
+    ;;
+esac
+
+if [ -z "$UI" ]; then
+    CFG="${XDG_CONFIG_HOME:-$HOME/.config}/pocketcam/core.ini"
+    if [ -f "$CFG" ]; then
+        PREF=$(sed -n 's/^preferred_ui=//p' "$CFG" | head -1 | tr -d '\r')
+        case "$PREF" in qt|gtk|x11) UI="$PREF" ;; legacy) UI="x11" ;; esac
+    fi
+fi
+if [ -z "$UI" ]; then
+    case "${XDG_CURRENT_DESKTOP:-}" in
+        *KDE*) UI="qt" ;;
+        *) UI="gtk" ;;
+    esac
+fi
+
+if [ "$UI" = "x11" ]; then
+    if [ ! -x "$LIBDIR/pocketcam-native" ]; then
+        echo "lensport: legacy X11 binary missing; build with: make -C \"$HERE/native\"" >&2
+        exit 1
+    fi
+    exec "$LIBDIR/pocketcam-native" "$@"
+fi
+
+if [ "$UI" = "qt" ]; then
+    if [ ! -x "$LIBDIR/pocketcam-kde" ]; then
+        echo "lensport: Qt frontend missing; build with: make -C \"$HERE/native\"" >&2
+        exit 1
+    fi
+    if [ -n "${WAYLAND_DISPLAY:-}" ] && [ -z "${QT_QPA_PLATFORM:-}" ]; then
+        QT_QPA_PLATFORM=wayland
+        export QT_QPA_PLATFORM
+    fi
+    if [ -z "${QT_QPA_PLATFORMTHEME:-}" ]; then
+        QT_QPA_PLATFORMTHEME=kde
+        export QT_QPA_PLATFORMTHEME
+    fi
+    exec "$LIBDIR/pocketcam-kde" "$@"
+fi
+
+if [ ! -x "$LIBDIR/pocketcam-gtk" ]; then
+    echo "lensport: GTK binary missing; build with: make -C \"$HERE/native\"" >&2
+    exit 1
+fi
+if [ -z "${GDK_BACKEND:-}" ] && [ -n "${WAYLAND_DISPLAY:-}" ]; then
+    GDK_BACKEND=wayland
+    export GDK_BACKEND
+fi
+exec "$LIBDIR/pocketcam-gtk" "$@"

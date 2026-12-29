@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="tile"><rect x="40" y="40" width="944" height="944" rx="218"/></clipPath>
+    <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6936D0"/><stop offset="1" stop-color="#421795"/></linearGradient>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#violet)"/>
+    <g fill="#FFE36B">
+      <ellipse cx="512" cy="360" rx="83" ry="184"/>
+      <ellipse cx="512" cy="360" rx="83" ry="184" transform="rotate(60 512 512)"/>
+      <ellipse cx="512" cy="360" rx="83" ry="184" transform="rotate(120 512 512)"/>
+      <ellipse cx="512" cy="360" rx="83" ry="184" transform="rotate(180 512 512)"/>
+      <ellipse cx="512" cy="360" rx="83" ry="184" transform="rotate(240 512 512)"/>
+      <ellipse cx="512" cy="360" rx="83" ry="184" transform="rotate(300 512 512)"/>
+    </g>
+    <path d="M512 238 Q553 291 512 340 Q471 291 512 238 Z" fill="#FF6687"/>
+    <path d="M749 512 Q696 553 647 512 Q696 471 749 512 Z" fill="#FF6687"/>
+    <path d="M512 407 L603 459 L603 565 L512 617 L421 565 L421 459 Z" fill="#421795"/>
+    <path d="M512 447 L563 480 L563 544 L512 577 L461 544 L461 480 Z" fill="#D9C9FF"/>
+    <path d="M512 472 L542 491 L542 533 L512 552 L482 533 L482 491 Z" fill="#421795"/>
+    <path d="M734 716 H782 V764 H734 Z" fill="#FF6687"/>
+    <path d="M797 716 H821 V740 H797 Z" fill="#FFE36B"/>
+  </g>
+</svg>

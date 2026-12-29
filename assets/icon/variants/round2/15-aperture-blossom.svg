@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5B1FD6"/><stop offset="100%" stop-color="#9E2BFF"/></linearGradient>
+    <clipPath id="tile3"><rect x="64" y="64" width="896" height="896" rx="212"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile3)">
+    <rect width="1024" height="1024" fill="url(#bg3)"/>
+    <g transform="translate(512, 512)">
+      <path d="M 0 -40 C 60 -240 240 -260 220 -60 C 200 100 60 80 0 -40 Z" fill="#FFD93D"/>
+      <path d="M 40 0 C 240 60 260 240 60 220 C -100 200 -80 60 40 0 Z" fill="#FF6B9E"/>
+      <path d="M 0 40 C -60 240 -240 260 -220 60 C -200 -100 -60 -80 0 40 Z" fill="#FFD93D"/>
+      <path d="M -40 0 C -240 -60 -260 -240 -60 -220 C 100 -200 80 -60 -40 0 Z" fill="#FF6B9E"/>
+      <circle r="118" fill="#230B52"/>
+      <circle r="52" fill="#FFFFFF"/>
+      <circle cx="24" cy="-24" r="18" fill="#FFD93D"/>
+    </g>
+  </g>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="none" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="8"/>
+</svg>

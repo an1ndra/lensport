@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lensport (KDE / Qt)
+GenericName=Phone Camera
+Comment=Use an Android phone as a camera (KDE Plasma / Qt 6 frontend)
+Exec=/home/anindra/Develop/pocketcam/pocketcam --ui=qt
+Icon=pocketcam
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+StartupNotify=true
+StartupWMClass=pocketcam-kde

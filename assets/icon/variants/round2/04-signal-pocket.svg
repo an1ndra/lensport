@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF4B2B"/><stop offset="100%" stop-color="#FF8E53"/>
+    </linearGradient>
+    <clipPath id="tile1"><rect x="64" y="64" width="896" height="896" rx="212"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile1)">
+    <rect width="1024" height="1024" fill="url(#bg1)"/>
+    <polygon points="0,0 620,0 240,1024 0,1024" fill="#FFF5E4" opacity="0.1"/>
+    <path d="M 244 290 L 780 290 L 780 590 Q 780 650 732 690 L 548 836 Q 512 864 476 836 L 292 690 Q 244 650 244 590 Z" fill="#1F1815"/>
+    <path d="M 294 352 L 730 352" stroke="#FFF5E4" stroke-width="26" stroke-linecap="round" stroke-dasharray="48 36"/>
+    <path d="M 326 544 Q 512 396 698 544 Q 512 692 326 544 Z" fill="#FFF5E4"/>
+    <circle cx="512" cy="544" r="92" fill="#FF4B2B"/>
+    <circle cx="512" cy="544" r="44" fill="#1F1815"/>
+    <circle cx="484" cy="516" r="18" fill="#FFF5E4"/>
+  </g>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="none" stroke="#FFF5E4" stroke-opacity="0.22" stroke-width="8"/>
+</svg>

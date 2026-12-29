@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2D1B4E"/><stop offset="100%" stop-color="#4C1D95"/></linearGradient>
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FF006E" stop-opacity="0.9"/><stop offset="50%" stop-color="#FF006E" stop-opacity="0.6"/><stop offset="100%" stop-color="#FF006E" stop-opacity="0.3"/></linearGradient>
+    <radialGradient id="phoneGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF006E" stop-opacity="0.4"/><stop offset="100%" stop-color="#FF006E" stop-opacity="0"/></radialGradient>
+    <linearGradient id="monitorGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#F8F9FA"/><stop offset="100%" stop-color="#E9ECEF"/></linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bgGrad)"/>
+  <circle cx="280" cy="512" r="180" fill="url(#phoneGlow)"/>
+  <rect x="220" y="380" width="120" height="264" rx="20" fill="#F8F9FA"/>
+  <circle cx="280" cy="440" r="28" fill="#2D1B4E"/>
+  <circle cx="280" cy="440" r="16" fill="#FF006E"/>
+  <path d="M 340 512 L 680 400 L 680 624 L 340 512 Z" fill="url(#beamGrad)"/>
+  <rect x="680" y="380" width="240" height="264" rx="16" fill="url(#monitorGrad)"/>
+  <rect x="700" y="400" width="200" height="224" rx="8" fill="#2D1B4E"/>
+  <rect x="700" y="400" width="200" height="80" rx="8" fill="#F8F9FA" opacity="0.1"/>
+</svg>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <!-- Single-colour Android 13+ themed icon: phone inside laptop -->
+    <group
+        android:pivotX="512"
+        android:pivotY="512"
+        android:scaleX="0.60"
+        android:scaleY="0.60">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M232,192H792A88,88 0 0 1 880,280V664A88,88 0 0 1 792,752H232A88,88 0 0 1 144,664V280A88,88 0 0 1 232,192Z M434,248H590A72,72 0 0 1 662,320V632A72,72 0 0 1 590,704H434A72,72 0 0 1 362,632V320A72,72 0 0 1 434,248Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M416,392a96,96 0 1,0 192,0a96,96 0 1,0 -192,0Z M472,392a40,40 0 1,0 80,0a40,40 0 1,0 -80,0Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M144,784H880A40,40 0 0 1 920,824A40,40 0 0 1 880,864H144A40,40 0 0 1 104,824A40,40 0 0 1 144,784Z" />
+    </group>
+</vector>

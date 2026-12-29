@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs><linearGradient id="t3tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A1C6E"/><stop offset="1" stop-color="#170A2E"/></linearGradient></defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#t3tile)"/>
+  <rect x="40" y="40" width="944" height="944" rx="208" fill="none" stroke="#FFF6E5" stroke-opacity="0.10" stroke-width="16"/>
+  <path d="M 300 560 L 620 390" fill="none" stroke="#FFD23C" stroke-width="60" stroke-linecap="round"/>
+  <rect x="140" y="260" width="170" height="480" rx="48" fill="#FFF6E5"/>
+  <circle cx="225" cy="420" r="54" fill="#FFD23C"/>
+  <circle cx="225" cy="420" r="24" fill="#2A145E"/>
+  <circle cx="210" cy="405" r="8" fill="#FFF6E5" opacity="0.9"/>
+  <rect x="610" y="300" width="270" height="240" rx="32" fill="#FFF6E5"/>
+  <rect x="635" y="325" width="220" height="190" rx="16" fill="#2A145E"/>
+  <circle cx="745" cy="420" r="40" fill="#FFD23C"/>
+  <circle cx="745" cy="420" r="18" fill="#FFF6E5"/>
+  <rect x="580" y="540" width="330" height="50" rx="22" fill="#FFF6E5"/>
+</svg>

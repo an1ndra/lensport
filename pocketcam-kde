@@ -1,0 +1,4 @@
+#!/bin/sh
+# PocketCam KDE Plasma / Qt 6 frontend (alias for `pocketcam --ui=qt`).
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$HERE/pocketcam" --ui=qt "$@"

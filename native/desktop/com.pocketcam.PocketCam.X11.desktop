@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lensport (Low RAM / X11)
+GenericName=Phone Camera
+Comment=Use an Android phone as a camera (low-RAM legacy X11/Xft frontend)
+Exec=/home/anindra/Develop/pocketcam/pocketcam --ui=x11
+Icon=pocketcam
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+StartupNotify=true
+StartupWMClass=pocketcam-native

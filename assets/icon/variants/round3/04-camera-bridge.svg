@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs><clipPath id="tile"><rect x="32" y="32" width="960" height="960" rx="220"/></clipPath></defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="#FFF0D8"/>
+    <path d="M405 650 C475 650 465 790 540 790 C615 790 550 650 620 650" fill="none" stroke="#302334" stroke-width="42" stroke-linecap="round"/>
+    <rect x="145" y="210" width="290" height="560" rx="58" fill="#302334"/>
+    <rect x="175" y="260" width="230" height="455" rx="34" fill="#F15B45"/>
+    <circle cx="290" cy="440" r="91" fill="#FFF0D8"/>
+    <circle cx="290" cy="440" r="65" fill="#302334"/>
+    <circle cx="290" cy="440" r="30" fill="#FFAB52"/>
+    <circle cx="267" cy="416" r="12" fill="#FFFFFF"/>
+    <rect x="252" y="674" width="76" height="12" rx="6" fill="#FFF0D8"/>
+    <rect x="585" y="315" width="320" height="350" rx="34" fill="#302334"/>
+    <rect x="615" y="345" width="260" height="285" rx="15" fill="#F15B45"/>
+    <rect x="657" y="390" width="176" height="195" rx="18" fill="#FFF0D8"/>
+    <path d="M720 438 L720 537 L798 488 Z" fill="#FFAB52"/>
+    <path d="M550 665 H940 L890 730 H600 Z" fill="#302334"/>
+    <path d="M690 674 H800 L787 701 H703 Z" fill="#FFAB52"/>
+    <circle cx="421" cy="650" r="27" fill="#F15B45" stroke="#302334" stroke-width="12"/>
+    <circle cx="620" cy="650" r="27" fill="#F15B45" stroke="#302334" stroke-width="12"/>
+  </g>
+</svg>

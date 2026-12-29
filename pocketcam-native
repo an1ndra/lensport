@@ -1,0 +1,4 @@
+#!/bin/sh
+# PocketCam Native (C++/X11) launcher.
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$HERE/native/pocketcam-native" "$@"

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgF3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#2E103D"/><stop offset="100%" stop-color="#14071C"/></linearGradient>
+    <linearGradient id="neonF3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFBE2E"/><stop offset="100%" stop-color="#FF2E93"/></linearGradient>
+    <clipPath id="tileF3"><rect x="64" y="64" width="896" height="896" rx="212"/></clipPath>
+  </defs>
+  <g clip-path="url(#tileF3)">
+    <rect width="1024" height="1024" fill="url(#bgF3)"/>
+    <circle cx="512" cy="512" r="320" fill="#FF2E93" opacity="0.16"/>
+    <rect x="164" y="290" width="212" height="444" rx="48" fill="#1D0B28" stroke="#FFFFFF" stroke-width="22"/>
+    <circle cx="270" cy="480" r="64" fill="#12061A" stroke="url(#neonF3)" stroke-width="22"/>
+    <circle cx="270" cy="480" r="24" fill="#FFBE2E"/>
+    <polyline points="424,452 478,512 424,572" fill="none" stroke="#FFBE2E" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="478,452 532,512 478,572" fill="none" stroke="#FF2E93" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="572" y="330" width="292" height="316" rx="42" fill="#1D0B28" stroke="#FFFFFF" stroke-width="22"/>
+    <rect x="614" y="376" width="208" height="224" rx="20" fill="#12061A"/>
+    <circle cx="718" cy="488" r="46" fill="url(#neonF3)"/>
+    <rect x="632" y="684" width="172" height="24" rx="12" fill="#FFFFFF"/>
+  </g>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="none" stroke="#FF2E93" stroke-opacity="0.3" stroke-width="8"/>
+</svg>

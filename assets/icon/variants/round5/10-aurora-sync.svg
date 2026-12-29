@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgF2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#48188A"/><stop offset="100%" stop-color="#190C3D"/></linearGradient>
+    <radialGradient id="auroraF2" cx="30%" cy="68%" r="55%"><stop offset="0%" stop-color="#FF4E88" stop-opacity="0.45"/><stop offset="100%" stop-color="#190C3D" stop-opacity="0"/></radialGradient>
+    <linearGradient id="linkF2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#FF5E7E"/><stop offset="100%" stop-color="#FFB86C"/></linearGradient>
+    <clipPath id="tileF2"><rect x="64" y="64" width="896" height="896" rx="212"/></clipPath>
+  </defs>
+  <g clip-path="url(#tileF2)">
+    <rect width="1024" height="1024" fill="url(#bgF2)"/>
+    <rect width="1024" height="1024" fill="url(#auroraF2)"/>
+    <path d="M 332 636 C 332 762 636 762 636 616" fill="none" stroke="url(#linkF2)" stroke-width="46" stroke-linecap="round"/>
+    <rect x="444" y="256" width="412" height="312" rx="46" fill="#2A195E" stroke="#F7F4FF" stroke-width="22"/>
+    <rect x="480" y="292" width="340" height="240" rx="22" fill="#140A30"/>
+    <polygon points="618,358 712,412 618,466" fill="url(#linkF2)" stroke="url(#linkF2)" stroke-width="18" stroke-linejoin="round"/>
+    <rect x="540" y="600" width="220" height="28" rx="14" fill="#F7F4FF"/>
+    <rect x="168" y="248" width="228" height="408" rx="52" fill="#F7F4FF"/>
+    <rect x="194" y="274" width="176" height="356" rx="36" fill="#20114A"/>
+    <circle cx="282" cy="422" r="66" fill="#110829" stroke="url(#linkF2)" stroke-width="22"/>
+    <circle cx="282" cy="422" r="26" fill="#FFB86C"/>
+  </g>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="8"/>
+</svg>

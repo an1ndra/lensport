@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="c2tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A0B2E"/><stop offset="1" stop-color="#0A0414"/></linearGradient>
+    <radialGradient id="c2glow" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#FF2E9A" stop-opacity="0.30"/><stop offset="1" stop-color="#0A0414" stop-opacity="0"/></radialGradient>
+    <linearGradient id="c2phone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1040"/><stop offset="1" stop-color="#140620"/></linearGradient>
+    <linearGradient id="c2mon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1040"/><stop offset="1" stop-color="#140620"/></linearGradient>
+    <linearGradient id="c2feed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB13B"/><stop offset="1" stop-color="#FF2E9A"/></linearGradient>
+    <linearGradient id="c2conduit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF2E9A"/><stop offset="1" stop-color="#FFB13B"/></linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#c2tile)"/>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#c2glow)"/>
+  <rect x="40" y="40" width="944" height="944" rx="208" fill="none" stroke="#FFF1E0" stroke-opacity="0.10" stroke-width="16"/>
+  <rect x="350" y="440" width="280" height="80" rx="40" fill="url(#c2conduit)"/>
+  <rect x="370" y="462" width="240" height="36" rx="18" fill="#FFF1E0" opacity="0.90"/>
+  <circle cx="370" cy="480" r="18" fill="#FFF1E0"/>
+  <circle cx="610" cy="480" r="18" fill="#FFF1E0"/>
+  <rect x="200" y="300" width="170" height="400" rx="48" fill="url(#c2phone)" stroke="#FF2E9A" stroke-width="10"/>
+  <circle cx="285" cy="440" r="54" fill="#FF2E9A"/><circle cx="285" cy="440" r="26" fill="#140620"/><circle cx="285" cy="440" r="10" fill="#FFB13B"/>
+  <rect x="620" y="300" width="250" height="240" rx="36" fill="url(#c2mon)" stroke="#7B3FE4" stroke-width="10"/>
+  <rect x="645" y="325" width="200" height="190" rx="18" fill="url(#c2feed)"/>
+  <circle cx="820" cy="500" r="10" fill="#FFF1E0"/>
+  <rect x="680" y="545" width="150" height="20" rx="10" fill="#2A1040"/>
+  <rect x="745" y="535" width="20" height="15" fill="#2A1040"/>
+</svg>

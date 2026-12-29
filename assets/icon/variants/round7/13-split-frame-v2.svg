@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs><clipPath id="tileM2v2"><rect x="64" y="64" width="896" height="896" rx="212"/></clipPath></defs>
+  <g clip-path="url(#tileM2v2)">
+    <rect width="1024" height="1024" fill="#1C1033"/>
+    <rect x="164" y="276" width="696" height="472" rx="92" fill="#FFF6F0"/>
+    <rect x="208" y="320" width="184" height="384" rx="52" fill="#1C1033"/>
+    <circle cx="300" cy="512" r="58" fill="#FFF6F0"/>
+    <circle cx="300" cy="512" r="24" fill="#1C1033"/>
+    <rect x="436" y="320" width="380" height="384" rx="52" fill="#1C1033"/>
+    <polygon points="576,422 716,512 576,602" fill="#FFF6F0" stroke="#FFF6F0" stroke-width="26" stroke-linejoin="round"/>
+    <polygon points="376,456 462,512 376,568" fill="#FFF6F0"/>
+  </g>
+</svg>

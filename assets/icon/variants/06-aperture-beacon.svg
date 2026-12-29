@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#202A35"/><stop offset="1" stop-color="#0A0D12"/></linearGradient>
+    <linearGradient id="housing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#40566C"/><stop offset="1" stop-color="#1B2A39"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#66A9FF"/><stop offset="1" stop-color="#3584E4"/></linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bg)"/>
+  <path d="M405 280 Q512 190 619 280" fill="none" stroke="#5FD4C4" stroke-width="27" stroke-linecap="round"/>
+  <path d="M340 220 Q512 75 684 220" fill="none" stroke="#3584E4" stroke-width="25" stroke-linecap="round"/>
+  <circle cx="512" cy="320" r="15" fill="#5FD4C4"/>
+  <path d="M512 295 L775 447 L775 625 L512 777 L249 625 L249 447 Z" fill="url(#housing)" stroke="#3584E4" stroke-width="20" stroke-linejoin="round"/>
+  <circle cx="512" cy="535" r="172" fill="#101820" stroke="#5FD4C4" stroke-width="16"/>
+  <circle cx="512" cy="535" r="125" fill="#172B40" stroke="#3584E4" stroke-width="15"/>
+  <path d="M512 435 L588 487 L560 578 L464 578 L436 487 Z" fill="url(#accent)"/>
+  <path d="M512 465 L555 495 L539 550 L485 550 L469 495 Z" fill="#101820"/>
+  <circle cx="512" cy="510" r="16" fill="#5FD4C4"/>
+</svg>

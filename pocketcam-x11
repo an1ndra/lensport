@@ -1,0 +1,4 @@
+#!/bin/sh
+# PocketCam low-RAM legacy X11 frontend (alias for `pocketcam --ui=x11`).
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "$HERE/pocketcam" --ui=x11 "$@"

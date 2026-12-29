@@ -1,0 +1,9 @@
+#!/bin/sh
+# Legacy/optional PySide6 client. The default ./pocketcam now runs the C++ client.
+HERE=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -x "$HERE/.venv/bin/python" ]; then
+    PY="$HERE/.venv/bin/python"
+else
+    PY="${PYTHON:-python3}"
+fi
+exec "$PY" "$HERE/linux/pocketcam.py" "$@"

@@ -1,0 +1,29 @@
+# Android / Gradle
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.kotlin/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Test output
+*.log
+
+# Native build output
+native/libpocketcam-core.so
+native/pocketcam-gtk
+native/pocketcam-kde
+native/pocketcam-native
+
+# Packaging / release artifacts
+dist/
+.packaging-work/
+*.deb
+*.rpm
+*.AppImage

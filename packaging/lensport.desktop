@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Lensport
+GenericName=Phone Webcam
+Comment=Use your Android phone as a wireless or USB webcam for your computer
+Exec=lensport
+Icon=lensport
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+StartupNotify=true

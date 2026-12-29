@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bgA" cx="50%" cy="50%" r="70%"><stop offset="0%" stop-color="#20242c"/><stop offset="100%" stop-color="#0a0a0a"/></radialGradient>
+    <linearGradient id="accentA" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#5fd4c4"/><stop offset="100%" stop-color="#3584e4"/></linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="url(#bgA)"/>
+  <g fill="none" stroke="#e6eaf0" stroke-width="46" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 210 350 L 210 250 Q 210 210 250 210 L 350 210"/>
+    <path d="M 674 210 L 774 210 Q 814 210 814 250 L 814 350"/>
+    <path d="M 210 674 L 210 774 Q 210 814 250 814 L 350 814"/>
+    <path d="M 674 814 L 774 814 Q 814 814 814 774 L 814 674"/>
+  </g>
+  <circle cx="512" cy="512" r="204" fill="#171a20" stroke="url(#accentA)" stroke-width="44"/>
+  <circle cx="512" cy="512" r="96" fill="#0b0e14"/>
+  <circle cx="512" cy="512" r="48" fill="#5fd4c4"/>
+  <circle cx="476" cy="472" r="18" fill="#ffffff" opacity="0.85"/>
+</svg>

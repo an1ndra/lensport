@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgF1v2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#14213D"/><stop offset="100%" stop-color="#060A12"/></linearGradient>
+    <radialGradient id="glowF1v2" cx="52%" cy="50%" r="50%"><stop offset="0%" stop-color="#B8FF2C" stop-opacity="0.34"/><stop offset="55%" stop-color="#56F000" stop-opacity="0.08"/><stop offset="100%" stop-color="#060A12" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beamF1v2" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#B8FF2C" stop-opacity="0.95"/><stop offset="100%" stop-color="#B8FF2C" stop-opacity="0.34"/></linearGradient>
+    <linearGradient id="glassEdge" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="50%" stop-color="#C8DCF2"/><stop offset="100%" stop-color="#7B93B8"/></linearGradient>
+    <clipPath id="tileF1v2"><rect x="64" y="64" width="896" height="896" rx="212"/></clipPath>
+  </defs>
+  <g clip-path="url(#tileF1v2)">
+    <rect width="1024" height="1024" fill="url(#bgF1v2)"/>
+    <rect width="1024" height="1024" fill="url(#glowF1v2)"/>
+    <polygon points="326,416 518,308 518,622 326,574" fill="url(#beamF1v2)"/>
+    <line x1="336" y1="495" x2="504" y2="465" stroke="#EAFFB0" stroke-width="26" stroke-linecap="round"/>
+    <rect x="462" y="256" width="398" height="304" rx="46" fill="#131F38" stroke="url(#glassEdge)" stroke-width="22"/>
+    <rect x="498" y="292" width="326" height="232" rx="24" fill="#09101F"/>
+    <polygon points="498,292 678,292 498,468" fill="#FFFFFF" opacity="0.06"/>
+    <rect x="572" y="346" width="178" height="124" rx="22" fill="none" stroke="#B8FF2C" stroke-width="20"/>
+    <circle cx="661" cy="408" r="28" fill="#B8FF2C"/>
+    <rect x="556" y="598" width="210" height="30" rx="15" fill="url(#glassEdge)"/>
+    <rect x="164" y="294" width="212" height="420" rx="52" fill="url(#glassEdge)"/>
+    <rect x="188" y="318" width="164" height="372" rx="36" fill="#0D1629"/>
+    <circle cx="270" cy="472" r="64" fill="#060A12" stroke="#B8FF2C" stroke-width="20"/>
+    <circle cx="270" cy="472" r="26" fill="#EAFFB0"/>
+    <rect x="234" y="632" width="72" height="14" rx="7" fill="#B8CBE6" opacity="0.55"/>
+  </g>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="none" stroke="#B8FF2C" stroke-opacity="0.34" stroke-width="10"/>
+</svg>

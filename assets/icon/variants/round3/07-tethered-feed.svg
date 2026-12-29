@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgT1R" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#E83A2E"/><stop offset="100%" stop-color="#F56A36"/></linearGradient>
+    <clipPath id="tileT1R"><rect x="64" y="64" width="896" height="896" rx="212"/></clipPath>
+  </defs>
+  <g clip-path="url(#tileT1R)">
+    <rect width="1024" height="1024" fill="url(#bgT1R)"/>
+    <path d="M 294 612 C 294 726 626 726 626 604" fill="none" stroke="#FFD166" stroke-width="50" stroke-linecap="round"/>
+    <rect x="176" y="238" width="236" height="396" rx="54" fill="#FFF7EC"/>
+    <circle cx="294" cy="400" r="84" fill="#1F1614"/>
+    <circle cx="294" cy="400" r="38" fill="#FFD166"/>
+    <rect x="448" y="268" width="400" height="292" rx="42" fill="#FFF7EC"/>
+    <rect x="484" y="304" width="328" height="220" rx="20" fill="#2B1E1B"/>
+    <path d="M 416 560 L 880 560 L 880 574 Q 880 612 842 612 L 454 612 Q 416 612 416 574 Z" fill="#FFF7EC"/>
+    <polygon points="612,358 712,414 612,470" fill="#FFD166" stroke="#FFD166" stroke-width="20" stroke-linejoin="round"/>
+  </g>
+  <rect x="64" y="64" width="896" height="896" rx="212" fill="none" stroke="#FFF7EC" stroke-opacity="0.22" stroke-width="8"/>
+</svg>
