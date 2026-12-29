@@ -159,6 +159,7 @@ jobs:
           zig c++ -target x86_64-windows-gnu -O2 -std=c++17 windows/pocketcam_windows.cpp \
             -o "dist/Lensport-${{ needs.prepare.outputs.version }}-windows-x64.exe" \
             -mwindows -static -lws2_32 -lgdiplus -lgdi32 -luser32 -lole32 -luuid -lshlwapi -lcomctl32 -luxtheme -ldwmapi
+          rm -f dist/*.pdb dist/*.lib dist/*.a
           cp windows/pocketcam.ico dist/pocketcam.ico
           ls -lh dist
 
