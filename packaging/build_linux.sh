@@ -35,31 +35,44 @@ for sz in 16 24 32 48 64 128 256 512; do
     install -m 644 "$ROOT/linux/icons/hicolor/${sz}x${sz}/apps/pocketcam.png" "$d/lensport.png"
 done
 
-echo "==> Building .deb and .rpm with fpm"
-if ! command -v fpm >/dev/null 2>&1; then
-    if sudo -n true 2>/dev/null; then
-        sudo gem install --no-document fpm
-    else
-        gem install --user-install --no-document fpm
-        export PATH="$(ruby -e 'puts Gem.user_dir')/bin:$PATH"
-    fi
+echo "==> Building .deb and .rpm with nfpm"
+NFPM="$WORK/nfpm"
+if [ ! -x "$NFPM" ]; then
+    curl -fsSL -o "$WORK/nfpm.tar.gz" \
+      "https://github.com/goreleaser/nfpm/releases/download/v2.49.2/nfpm_2.49.2_Linux_x86_64.tar.gz"
+    tar -C "$WORK" -xzf "$WORK/nfpm.tar.gz" nfpm
+    chmod +x "$NFPM"
 fi
 
-COMMON_ARGS=(
-    -s dir -C "$STAGE"
-    -n lensport -v "$VERSION"
-    --description "Use your Android phone as a wireless or USB webcam for your computer"
-    --url "https://github.com/an1ndra/lensport"
-    --vendor "Lensport"
-    --license "GPL-3.0 + No-AI-Training Addendum"
-    --category "video"
-    --maintainer "Anindra <anindrakarmakar+git@proton.me>"
-    --deb-no-default-config-files
-    --rpm-summary "Phone webcam for your computer"
-)
+cat > "$WORK/nfpm.yaml" <<EOF
+name: lensport
+arch: amd64
+platform: linux
+version: "${VERSION}"
+section: video
+priority: optional
+maintainer: "Anindra <anindrakarmakar+git@proton.me>"
+description: "Use your Android phone as a wireless or USB webcam for your computer"
+vendor: Lensport
+homepage: "https://github.com/an1ndra/lensport"
+license: "GPL-3.0 + No-AI-Training Addendum"
+contents:
+  - src: ${STAGE}/usr/bin/lensport
+    dst: /usr/bin/lensport
+    file_info:
+      mode: 0755
+  - src: ${STAGE}/usr/lib/lensport
+    dst: /usr/lib/lensport
+  - src: ${STAGE}/usr/share/applications/lensport.desktop
+    dst: /usr/share/applications/lensport.desktop
+  - src: ${STAGE}/usr/share/icons/hicolor
+    dst: /usr/share/icons/hicolor
+EOF
 
-fpm "${COMMON_ARGS[@]}" -t deb --architecture amd64 -p "$DIST/lensport_${VERSION}_amd64.deb" .
-fpm "${COMMON_ARGS[@]}" -t rpm --architecture x86_64 --rpm-os linux -p "$DIST/lensport-${VERSION}-1.x86_64.rpm" .
+"$NFPM" package --config "$WORK/nfpm.yaml" --packager deb \
+    --target "$DIST/lensport_${VERSION}_amd64.deb"
+"$NFPM" package --config "$WORK/nfpm.yaml" --packager rpm \
+    --target "$DIST/lensport-${VERSION}-1.x86_64.rpm"
 
 echo "==> Building AppImage"
 cp -a "$STAGE/." "$APPDIR/"
@@ -74,14 +87,12 @@ exec "$HERE/usr/bin/lensport" "$@"
 EOF
 chmod +x "$APPDIR/AppRun"
 
-APPIMAGETOOL="$WORK/appimagetool"
+APPIMAGETOOL="$WORK/squashfs-root/AppRun"
 if [ ! -x "$APPIMAGETOOL" ]; then
     curl -fsSL -o "$WORK/appimagetool.AppImage" \
       "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage"
     chmod +x "$WORK/appimagetool.AppImage"
     (cd "$WORK" && ./appimagetool.AppImage --appimage-extract >/dev/null)
-    mv "$WORK/squashfs-root/AppRun" "$APPIMAGETOOL"
-    chmod +x "$APPIMAGETOOL"
 fi
 ARCH=x86_64 "$APPIMAGETOOL" "$APPDIR" "$DIST/Lensport-${VERSION}-x86_64.AppImage"
 

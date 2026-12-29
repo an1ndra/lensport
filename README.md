@@ -126,9 +126,9 @@ make -C native -j$(nproc)
 Cross-compile the native Win32 client with MinGW-w64:
 
 ```bash
-x86_64-w64-mingw32-g++ -O2 -std=c++17 windows/pocketcam_windows.cpp \
+zig c++ -target x86_64-windows-gnu -O2 -std=c++17 windows/pocketcam_windows.cpp \
   -o Lensport-windows-x64.exe -mwindows -static \
-  -lws2_32 -lgdiplus -lole32 -luuid -lshlwapi -lcomctl32 -luxtheme -ldwmapi
+  -lws2_32 -lgdiplus -lgdi32 -luser32 -lole32 -luuid -lshlwapi -lcomctl32 -luxtheme -ldwmapi
 ```
 
 ### Linux packages locally

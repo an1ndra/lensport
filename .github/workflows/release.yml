@@ -125,7 +125,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            build-essential pkg-config ruby ruby-dev rpm dpkg-dev fakeroot \
+            build-essential pkg-config \
             libgtk-4-dev libcairo2-dev libadwaita-1-0 libglib2.0-dev libjpeg-dev \
             qt6-base-dev qt6-wayland libx11-dev libxft-dev libxrender-dev curl
 
