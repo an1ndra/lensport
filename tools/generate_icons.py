@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generates PocketCam's app icon for Linux, Android (vector) and Windows.
+"""Generates Lensport's app icon for Linux, Android (vector) and Windows.
 
-Master artwork is "Phone Inside" in exactly two colours: electric ultramarine
-#2B17E6 and volt lime #D8FF3E. A camera phone is nested inside a laptop screen.
+Master artwork is "Interlock Bold" (cream #FFF6F0 + deep violet #1C1033):
+a phone and a computer screen linked as one continuous two-color mark.
 Requires pycairo + Pillow.
 """
 import os, math
@@ -12,16 +12,19 @@ from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = 1024
 
-BG = '#2B17E6'
-FG = '#D8FF3E'
+BG = '#FFF6F0'
+FG = '#1C1033'
 
 SVG = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <rect x="32" y="32" width="960" height="960" rx="216" fill="#2B17E6"/>
-  <rect x="144" y="192" width="736" height="560" rx="88" fill="#D8FF3E"/>
-  <rect x="104" y="784" width="816" height="80" rx="40" fill="#D8FF3E"/>
-  <rect x="362" y="248" width="300" height="456" rx="72" fill="#2B17E6"/>
-  <circle cx="512" cy="392" r="96" fill="#D8FF3E"/>
-  <circle cx="512" cy="392" r="40" fill="#2B17E6"/>
+  <rect x="32" y="32" width="960" height="960" rx="216" fill="#FFF6F0"/>
+  <g fill="none" stroke="#1C1033" stroke-width="88">
+    <rect x="212" y="176" width="300" height="532" rx="92"/>
+    <rect x="392" y="500" width="432" height="316" rx="92" stroke="#FFF6F0" stroke-width="148"/>
+    <rect x="392" y="500" width="432" height="316" rx="92"/>
+    <path d="M330 708H420Q512 708 512 616V590" stroke="#FFF6F0" stroke-width="148"/>
+    <path d="M304 708H420Q512 708 512 616V560"/>
+  </g>
+  <circle cx="362" cy="316" r="68" fill="#1C1033"/>
 </svg>
 '''
 
@@ -40,38 +43,47 @@ def hex_rgb(h):
     return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
 
 
-def fill(ctx, h):
-    ctx.set_source_rgb(*hex_rgb(h))
+def stroke(ctx, color, width):
+    ctx.set_source_rgb(*hex_rgb(color))
+    ctx.set_line_width(width)
+    ctx.stroke()
 
 
 def render_master():
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
     ctx = cairo.Context(surf)
 
-    # ultramarine tile
+    # cream rounded tile
     rounded_rect(ctx, 32, 32, 960, 960, 216)
-    fill(ctx, BG)
+    ctx.set_source_rgb(*hex_rgb(BG))
     ctx.fill()
 
-    # laptop screen + base
-    rounded_rect(ctx, 144, 192, 736, 560, 88)
-    fill(ctx, FG)
-    ctx.fill()
-    rounded_rect(ctx, 104, 784, 816, 80, 40)
-    fill(ctx, FG)
-    ctx.fill()
+    # phone outline
+    rounded_rect(ctx, 212, 176, 300, 532, 92)
+    stroke(ctx, FG, 88)
 
-    # phone nested in the screen
-    rounded_rect(ctx, 362, 248, 300, 456, 72)
-    fill(ctx, BG)
-    ctx.fill()
+    # monitor outline with cream cut-out for the interlock
+    rounded_rect(ctx, 392, 500, 432, 316, 92)
+    stroke(ctx, BG, 148)
+    rounded_rect(ctx, 392, 500, 432, 316, 92)
+    stroke(ctx, FG, 88)
 
-    # phone camera lens
-    ctx.arc(512, 392, 96, 0, 2 * math.pi)
-    fill(ctx, FG)
-    ctx.fill()
-    ctx.arc(512, 392, 40, 0, 2 * math.pi)
-    fill(ctx, BG)
+    # link path: cream cut-out then violet stroke
+    ctx.move_to(330, 708)
+    ctx.line_to(420, 708)
+    ctx.curve_to(481.33, 708, 512, 677.33, 512, 616)
+    ctx.line_to(512, 590)
+    stroke(ctx, BG, 148)
+
+    ctx.move_to(304, 708)
+    ctx.line_to(420, 708)
+    ctx.curve_to(481.33, 708, 512, 677.33, 512, 616)
+    ctx.line_to(512, 560)
+    stroke(ctx, FG, 88)
+
+    # camera lens dot
+    ctx.arc(362, 316, 68, 0, 2 * math.pi)
+    ctx.set_source_rgb(*hex_rgb(FG))
     ctx.fill()
 
     surf.flush()

@@ -4,22 +4,29 @@
     android:height="108dp"
     android:viewportWidth="1024"
     android:viewportHeight="1024">
-    <!-- Single-colour Android 13+ themed icon: phone inside laptop -->
+    <!-- Single-colour Android 13+ themed icon: interlocked phone + monitor -->
     <group
         android:pivotX="512"
         android:pivotY="512"
-        android:scaleX="0.60"
-        android:scaleY="0.60">
+        android:scaleX="0.78"
+        android:scaleY="0.78">
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="88"
+            android:pathData="M304,176H420A92,92 0 0 1 512,268V616A92,92 0 0 1 420,708H304A92,92 0 0 1 212,616V268A92,92 0 0 1 304,176Z" />
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="88"
+            android:pathData="M484,500H732A92,92 0 0 1 824,592V724A92,92 0 0 1 732,816H484A92,92 0 0 1 392,724V592A92,92 0 0 1 484,500Z" />
+        <path
+            android:fillColor="#00000000"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="88"
+            android:pathData="M304,708H420Q512,708 512,616V560" />
         <path
             android:fillColor="#FFFFFF"
-            android:fillType="evenOdd"
-            android:pathData="M232,192H792A88,88 0 0 1 880,280V664A88,88 0 0 1 792,752H232A88,88 0 0 1 144,664V280A88,88 0 0 1 232,192Z M434,248H590A72,72 0 0 1 662,320V632A72,72 0 0 1 590,704H434A72,72 0 0 1 362,632V320A72,72 0 0 1 434,248Z" />
-        <path
-            android:fillColor="#FFFFFF"
-            android:fillType="evenOdd"
-            android:pathData="M416,392a96,96 0 1,0 192,0a96,96 0 1,0 -192,0Z M472,392a40,40 0 1,0 80,0a40,40 0 1,0 -80,0Z" />
-        <path
-            android:fillColor="#FFFFFF"
-            android:pathData="M144,784H880A40,40 0 0 1 920,824A40,40 0 0 1 880,864H144A40,40 0 0 1 104,824A40,40 0 0 1 144,784Z" />
+            android:pathData="M294,316a68,68 0 1,0 136,0a68,68 0 1,0 -136,0Z" />
     </group>
 </vector>
