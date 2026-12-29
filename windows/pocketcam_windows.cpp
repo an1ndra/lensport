@@ -17,6 +17,7 @@
 #include <commctrl.h>
 #include <objidl.h>
 #include <shlobj.h>
+#include <shellapi.h>
 #include <shlwapi.h>
 #include <gdiplus.h>
 #include <uxtheme.h>
@@ -660,7 +661,7 @@ LRESULT CALLBACK viewProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
             HBITMAP bmp = CreateCompatibleBitmap(hdc, rc.right, rc.bottom);
             HGDIOBJ old = SelectObject(mem, bmp);
             RECT full{0, 0, rc.right, rc.bottom};
-            HBRUSH bg = CreateSolidBrush(C("#0a0a0a")); FillRect(mem, &full, bg); DeleteObject(bg);
+            HBRUSH bg = CreateSolidBrush(C(0x0a0a0a)); FillRect(mem, &full, bg); DeleteObject(bg);
             {
                 std::lock_guard<std::mutex> lk(g->frameMutex);
                 if (g->frame) {
@@ -698,10 +699,10 @@ LRESULT CALLBACK viewProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
                 SolidBrush pillBg(Color(200, 15, 15, 15));
                 GraphicsPath path;
                 const float r = 12.0f;
-                path.AddArc(12, 12, 2 * r, 2 * r, 180, 90);
-                path.AddArc(12 + pill.Width - 2 * r, 12, 2 * r, 2 * r, 270, 90);
-                path.AddArc(12 + pill.Width - 2 * r, 12 + 34 - 2 * r, 2 * r, 2 * r, 0, 90);
-                path.AddArc(12, 12 + 34 - 2 * r, 2 * r, 2 * r, 90, 90);
+                path.AddArc(REAL(12), REAL(12), REAL(2 * r), REAL(2 * r), REAL(180), REAL(90));
+                path.AddArc(REAL(12 + pill.Width - 2 * r), REAL(12), REAL(2 * r), REAL(2 * r), REAL(270), REAL(90));
+                path.AddArc(REAL(12 + pill.Width - 2 * r), REAL(12 + 34 - 2 * r), REAL(2 * r), REAL(2 * r), REAL(0), REAL(90));
+                path.AddArc(REAL(12), REAL(12 + 34 - 2 * r), REAL(2 * r), REAL(2 * r), REAL(90), REAL(90));
                 path.CloseFigure();
                 gr.FillPath(&pillBg, &path);
                 SolidBrush white(Color(255, 242, 242, 242));
@@ -943,13 +944,13 @@ LRESULT CALLBACK mainProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         case WM_CTLCOLORSTATIC:
         case WM_CTLCOLORBTN: {
             HDC dc = (HDC)wp;
-            SetTextColor(dc, C("#f2f2f2"));
+            SetTextColor(dc, C(0xf2f2f2));
             SetBkMode(dc, TRANSPARENT);
             return (LRESULT)g->panelBrush;
         }
         case WM_CTLCOLOREDIT: {
             HDC dc = (HDC)wp;
-            SetTextColor(dc, C("#f2f2f2")); SetBkColor(dc, C("#232323"));
+            SetTextColor(dc, C(0xf2f2f2)); SetBkColor(dc, C(0x232323));
             return (LRESULT)g->darkBrush;
         }
         case WM_DESTROY:
@@ -974,12 +975,12 @@ int WINAPI WinMain(HINSTANCE inst, HINSTANCE, LPSTR, int show) {
     g->fontBold = CreateFontW(-15, 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
     g->fontBig = CreateFontW(-19, 0, 0, 0, FW_SEMIBOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
     g->fontTitle = CreateFontW(-22, 0, 0, 0, FW_BOLD, 0, 0, 0, DEFAULT_CHARSET, 0, 0, CLEARTYPE_QUALITY, 0, L"Segoe UI");
-    g->darkBrush = CreateSolidBrush(C("#232323"));
-    g->panelBrush = CreateSolidBrush(C("#171717"));
+    g->darkBrush = CreateSolidBrush(C(0x232323));
+    g->panelBrush = CreateSolidBrush(C(0x171717));
 
     WNDCLASSW wc{}; wc.lpfnWndProc = mainProc; wc.hInstance = inst; wc.lpszClassName = kMainClass;
     wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
-    wc.hbrBackground = CreateSolidBrush(C("#171717"));
+    wc.hbrBackground = CreateSolidBrush(C(0x171717));
     RegisterClassW(&wc);
     HWND hwnd = CreateWindowExW(0, kMainClass, L"Lensport", WS_OVERLAPPEDWINDOW, CW_USEDEFAULT, CW_USEDEFAULT, 1180, 760,
                                 nullptr, nullptr, inst, nullptr);
