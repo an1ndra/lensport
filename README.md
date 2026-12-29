@@ -12,9 +12,9 @@ Lensport streams your phone camera to a desktop viewer and can expose it as a re
 
 | Android app | Android live stream |
 |---|---|
-| ![Lensport Android idle](docs/android-idle.png) | ![Lensport Android streaming](docs/android-active.png) |
+| ![Lensport Android idle](docs/lensport-android-idle.png) | ![Lensport Android streaming](docs/lensport-android-live.png) |
 
-![Lensport Linux desktop viewer](docs/linux-app.png)
+![Lensport Linux desktop viewer](docs/lensport-linux-viewer.png)
 
 ## Features
 
